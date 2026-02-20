@@ -1,0 +1,15 @@
+{
+  "name": "Ramazan Vakitleri 2026",
+  "short_name": "Ramazan",
+  "description": "Türkiye'nin 81 ili için imsak ve iftar vakitleri",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b15",
+  "theme_color": "#c9a84c",
+  "orientation": "portrait",
+  "lang": "tr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

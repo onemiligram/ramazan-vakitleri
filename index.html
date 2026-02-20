@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramazan Vakitleri 2026</title>
+<meta name="theme-color" content="#c9a84c">
+<meta name="application-name" content="Ramazan Vakitleri">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ramazan">
+<script>
+  // Manifest'i dinamik olarak oluştur ve sayfaya ekle
+  const manifest = {
+    name: "Ramazan Vakitleri 2026",
+    short_name: "Ramazan",
+    description: "Türkiye'nin 81 ili için imsak ve iftar vakitleri",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#060b15",
+    theme_color: "#c9a84c",
+    orientation: "portrait",
+    lang: "tr",
+    icons: [
+      { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest'; link.href = url;
+  document.head.appendChild(link);
+
+  // Service Worker
+  if ('serviceWorker' in navigator) {
+    const sw = `
+      const CACHE='ramazan-v1';
+      const FILES=['/','/index.html'];
+      self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
+      self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+      self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+    `;
+    const swBlob = new Blob([sw], {type:'application/javascript'});
+    const swUrl  = URL.createObjectURL(swBlob);
+    window.addEventListener('load', () => navigator.serviceWorker.register(swUrl));
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --deep: #060b15;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #7a6130;
+  --cream: #f0e8d0;
+  --cream-dim: #9a9070;
+}
+body {
+  background: var(--deep);
+  min-height: 100vh;
+  font-family: 'DM Mono', monospace;
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 40px;
+  position: relative;
+  overflow-x: hidden;
+}
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 70% 10%, rgba(30,55,110,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(50,25,5,0.25) 0%, transparent 50%),
+    var(--deep);
+}
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star {
+  position: absolute; background: white; border-radius: 50%;
+  animation: twinkle var(--dur) ease-in-out infinite alternate;
+  opacity: var(--op);
+}
+@keyframes twinkle {
+  from { opacity: var(--op); transform: scale(1); }
+  to   { opacity: calc(var(--op) * 0.2); transform: scale(0.5); }
+}
+.moon-wrap {
+  position: fixed; top: 36px; right: 60px; z-index: 1;
+  animation: moonFloat 7s ease-in-out infinite;
+}
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50%      { transform: translateY(-14px) rotate(-5deg); }
+}
+.moon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fef9e7, #f59e0b 55%, #b45309);
+  box-shadow: 0 0 25px 6px rgba(245,158,11,0.4), 0 0 70px 20px rgba(245,158,11,0.1);
+  position: relative; overflow: hidden;
+}
+.moon::after {
+  content: ''; position: absolute;
+  top: -4px; left: 14px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--deep);
+}
+.card {
+  position: relative; z-index: 2;
+  width: min(460px, 96vw);
+  background: linear-gradient(155deg, rgba(20,35,70,0.72) 0%, rgba(8,13,28,0.9) 100%);
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: 22px;
+  padding: 40px 36px 36px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 0 80px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(201,168,76,0.06);
+  animation: cardIn 0.9s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+.corner { position: absolute; width: 48px; height: 48px; border-style: solid; border-color: rgba(201,168,76,0.2); pointer-events: none; }
+.corner.tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; border-radius: 5px 0 0 0; }
+.corner.br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; border-radius: 0 0 5px 0; }
+
+.header { text-align: center; margin-bottom: 28px; }
+.header h1 { font-family: 'Amiri', serif; font-size: 2rem; color: var(--gold-light); letter-spacing: 1px; }
+.header .sub { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold-dim); display: block; margin-top: 2px; }
+.divider { margin: 14px auto 0; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+.clock-area { text-align: center; margin-bottom: 22px; }
+.clock { font-size: 2.8rem; font-weight: 300; letter-spacing: 5px; color: var(--cream); text-shadow: 0 0 30px rgba(201,168,76,0.25); }
+.date-info { font-size: 0.68rem; color: var(--cream-dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+.city-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.city-row label { font-size: 0.65rem; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.city-select-wrap { flex: 1; position: relative; }
+.city-select-wrap::after {
+  content: '▾'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--gold); pointer-events: none; font-size: 0.8rem;
+}
+select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 9px;
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  padding: 9px 32px 9px 12px;
+  cursor: pointer; outline: none;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color .2s;
+}
+select:hover, select:focus { border-color: rgba(201,168,76,0.45); }
+select option { background: #0a0f1e; color: var(--cream); }
+
+.vakitler { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vakit-card {
+  border-radius: 16px; padding: 20px 14px;
+  text-align: center; position: relative;
+  transition: transform .25s;
+  cursor: default;
+}
+.vakit-card:hover { transform: translateY(-4px); }
+.vakit-card.sahur {
+  background: linear-gradient(145deg, rgba(25,45,95,0.85), rgba(12,22,52,0.95));
+  border: 1px solid rgba(100,150,240,0.22);
+}
+.vakit-card.iftar {
+  background: linear-gradient(145deg, rgba(90,50,8,0.75), rgba(50,25,4,0.95));
+  border: 1px solid rgba(201,168,76,0.28);
+}
+.vakit-card.active-now { animation: pulseCard 2.5s ease-in-out infinite; }
+@keyframes pulseCard {
+  0%,100% { box-shadow: 0 0 0 1.5px var(--gold), 0 8px 32px rgba(201,168,76,0.18); }
+  50%      { box-shadow: 0 0 0 2.5px var(--gold-light), 0 8px 40px rgba(201,168,76,0.35); }
+}
+.vakit-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cream-dim); margin-bottom: 8px; }
+.vakit-icon  { font-size: 1.7rem; display: block; margin-bottom: 6px; }
+.vakit-saat  { font-size: 1.65rem; font-weight: 400; letter-spacing: 2px; }
+.vakit-card.sahur .vakit-saat { color: #93c5fd; }
+.vakit-card.iftar .vakit-saat { color: var(--gold-light); }
+.vakit-kalan { font-size: 0.6rem; color: var(--cream-dim); letter-spacing: 0.5px; margin-top: 8px; min-height: 14px; }
+.badge {
+  display: inline-block; margin-top: 6px;
+  font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 99px;
+  background: rgba(201,168,76,0.15); color: var(--gold);
+  visibility: hidden;
+}
+.vakit-card.active-now .badge { visibility: visible; }
+
+.progress-area { margin-top: 22px; }
+.progress-labels {
+  display: flex; justify-content: space-between;
+  font-size: 0.6rem; letter-spacing: 1.5px; color: var(--cream-dim);
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.progress-bar { height: 3px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #4f86f7, var(--gold)); border-radius: 99px; transition: width 1s linear; }
+
+.status-msg {
+  text-align: center; margin-top: 18px;
+  font-family: 'Amiri', serif; font-size: 0.95rem;
+  color: var(--gold); letter-spacing: 0.5px; min-height: 22px;
+}
+
+@media (max-width: 420px) {
+  .card { padding: 30px 18px 28px; }
+  .clock { font-size: 2.2rem; }
+  .vakit-saat { font-size: 1.3rem; }
+  .moon-wrap { right: 16px; top: 20px; }
+  .moon { width: 48px; height: 48px; }
+  .moon::after { width: 40px; height: 40px; left: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="stars" id="stars"></div>
+<div class="moon-wrap"><div class="moon"></div></div>
+
+<div class="card">
+  <div class="corner tl"></div>
+  <div class="corner br"></div>
+  <div class="header">
+    <h1>Ramazan Vakitleri</h1>
+    <span class="sub">رمضان مبارك</span>
+    <div class="divider"></div>
+  </div>
+  <div class="clock-area">
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="date-info" id="dateInfo">---</div>
+  </div>
+  <div class="city-row">
+    <label>İl</label>
+    <div class="city-select-wrap">
+      <select id="citySelect" onchange="onCityChange()"></select>
+    </div>
+  </div>
+  <div class="vakitler">
+    <div class="vakit-card sahur" id="sahurCard">
+      <div class="vakit-label">İmsak · Sahur Sonu</div>
+      <span class="vakit-icon">🌙</span>
+      <div class="vakit-saat" id="sahurSaat">--:--</div>
+      <div class="vakit-kalan" id="sahurKalan"></div>
+      <span class="badge">● aktif</span>
+    </div>
+    <div class="vakit-card iftar" id="iftarCard">
+      <div class="vakit-label">İftar · Akşam Ezanı</div>
+      <span class="vakit-icon">🌅</span>
+      <div class="vakit-saat" id="iftarSaat">--:--</div>
+      <div class="vakit-kalan" id="iftarKalan"></div>
+      <span class="badge">● aktif</span>
+    </div>
+  </div>
+  <div class="progress-area">
+    <div class="progress-labels">
+      <span>İmsak</span>
+      <span id="progressPct">--%</span>
+      <span>İftar</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="status-msg" id="statusMsg"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// 81 İL — Alfabetik sıralı
+// ══════════════════════════════════════════
+const CITIES = [
+  {n:"Adana",            lat:37.0000, lon:35.3213},
+  {n:"Adıyaman",         lat:37.7648, lon:38.2786},
+  {n:"Afyonkarahisar",   lat:38.7507, lon:30.5567},
+  {n:"Ağrı",             lat:39.7191, lon:43.0503},
+  {n:"Aksaray",          lat:38.3687, lon:34.0370},
+  {n:"Amasya",           lat:40.6499, lon:35.8353},
+  {n:"Ankara",           lat:39.9334, lon:32.8597},
+  {n:"Antalya",          lat:36.8969, lon:30.7133},
+  {n:"Ardahan",          lat:41.1105, lon:42.7022},
+  {n:"Artvin",           lat:41.1828, lon:41.8183},
+  {n:"Aydın",            lat:37.8444, lon:27.8458},
+  {n:"Balıkesir",        lat:39.6484, lon:27.8826},
+  {n:"Bartın",           lat:41.6344, lon:32.3375},
+  {n:"Batman",           lat:37.8812, lon:41.1351},
+  {n:"Bayburt",          lat:40.2552, lon:40.2249},
+  {n:"Bilecik",          lat:40.1506, lon:29.9792},
+  {n:"Bingöl",           lat:38.8851, lon:40.4982},
+  {n:"Bitlis",           lat:38.4006, lon:42.1095},
+  {n:"Bolu",             lat:40.7396, lon:31.6089},
+  {n:"Burdur",           lat:37.7204, lon:30.2906},
+  {n:"Bursa",            lat:40.1826, lon:29.0665},
+  {n:"Çanakkale",        lat:40.1553, lon:26.4142},
+  {n:"Çankırı",          lat:40.6013, lon:33.6134},
+  {n:"Çorum",            lat:40.5506, lon:34.9556},
+  {n:"Denizli",          lat:37.7765, lon:29.0864},
+  {n:"Diyarbakır",       lat:37.9144, lon:40.2306},
+  {n:"Düzce",            lat:40.8438, lon:31.1565},
+  {n:"Edirne",           lat:41.6818, lon:26.5623},
+  {n:"Elazığ",           lat:38.6810, lon:39.2264},
+  {n:"Erzincan",         lat:39.7500, lon:39.5000},
+  {n:"Erzurum",          lat:39.9055, lon:41.2658},
+  {n:"Eskişehir",        lat:39.7767, lon:30.5206},
+  {n:"Gaziantep",        lat:37.0662, lon:37.3833},
+  {n:"Giresun",          lat:40.9128, lon:38.3895},
+  {n:"Gümüşhane",        lat:40.4386, lon:39.5086},
+  {n:"Hakkari",          lat:37.5744, lon:43.7408},
+  {n:"Hatay",            lat:36.4018, lon:36.3498},
+  {n:"Iğdır",            lat:39.9167, lon:44.0333},
+  {n:"Isparta",          lat:37.7648, lon:30.5566},
+  {n:"İstanbul",         lat:41.0082, lon:28.9784},
+  {n:"İzmir",            lat:38.4189, lon:27.1287},
+  {n:"Kahramanmaraş",    lat:37.5858, lon:36.9371},
+  {n:"Karabük",          lat:41.2061, lon:32.6204},
+  {n:"Karaman",          lat:37.1759, lon:33.2287},
+  {n:"Kars",             lat:40.6013, lon:43.0975},
+  {n:"Kastamonu",        lat:41.3887, lon:33.7827},
+  {n:"Kayseri",          lat:38.7312, lon:35.4787},
+  {n:"Kilis",            lat:36.7184, lon:37.1212},
+  {n:"Kırıkkale",        lat:39.8468, lon:33.5153},
+  {n:"Kırklareli",       lat:41.7333, lon:27.2167},
+  {n:"Kırşehir",         lat:39.1425, lon:34.1709},
+  {n:"Kocaeli",          lat:40.8533, lon:29.8815},
+  {n:"Konya",            lat:37.8746, lon:32.4932},
+  {n:"Kütahya",          lat:39.4167, lon:29.9833},
+  {n:"Malatya",          lat:38.3552, lon:38.3095},
+  {n:"Manisa",           lat:38.6191, lon:27.4289},
+  {n:"Mardin",           lat:37.3212, lon:40.7245},
+  {n:"Mersin",           lat:36.8121, lon:34.6415},
+  {n:"Muğla",            lat:37.2153, lon:28.3636},
+  {n:"Muş",              lat:38.9462, lon:41.7539},
+  {n:"Nevşehir",         lat:38.6939, lon:34.6857},
+  {n:"Niğde",            lat:37.9667, lon:34.6833},
+  {n:"Ordu",             lat:40.9862, lon:37.8797},
+  {n:"Osmaniye",         lat:37.0742, lon:36.2458},
+  {n:"Rize",             lat:41.0201, lon:40.5234},
+  {n:"Sakarya",          lat:40.6940, lon:30.4358},
+  {n:"Samsun",           lat:41.2867, lon:36.3300},
+  {n:"Siirt",            lat:37.9333, lon:41.9500},
+  {n:"Sinop",            lat:42.0231, lon:35.1531},
+  {n:"Sivas",            lat:39.7477, lon:37.0179},
+  {n:"Şanlıurfa",        lat:37.1591, lon:38.7969},
+  {n:"Şırnak",           lat:37.5164, lon:42.4611},
+  {n:"Tekirdağ",         lat:40.9781, lon:27.5117},
+  {n:"Tokat",            lat:40.3167, lon:36.5500},
+  {n:"Trabzon",          lat:41.0015, lon:39.7178},
+  {n:"Tunceli",          lat:39.1079, lon:39.5478},
+  {n:"Uşak",             lat:38.6823, lon:29.4082},
+  {n:"Van",              lat:38.4891, lon:43.4089},
+  {n:"Yalova",           lat:40.6500, lon:29.2667},
+  {n:"Yozgat",           lat:39.8181, lon:34.8147},
+  {n:"Zonguldak",        lat:41.4564, lon:31.7987},
+];
+
+// ══════════════════════════════════════════
+// NAMAZ VAKİT HESAPLAMA
+// Diyanet standardı: Fajr -19°, Tamkin +7 dk
+// Tamkin hem imsak hem iftara eklenir
+// ══════════════════════════════════════════
+const RAD = Math.PI / 180;
+const DEG = 180 / Math.PI;
+const TAMKIN_MIN = 7; // Diyanet'in kullandığı tamkin süresi (dakika)
+
+function calcTimes(date, lat, lon) {
+  const TZ = 3; // UTC+3
+
+  const JD = date.getTime() / 86400000 + 2440587.5;
+  const T  = (JD - 2451545.0) / 36525;
+
+  const L0 = (280.46646 + 36000.76983 * T) % 360;
+  const M  = (357.52911 + 35999.05029 * T) * RAD;
+  const C  = (1.914602 - 0.004817 * T) * Math.sin(M)
+           + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+           + 0.000289 * Math.sin(3 * M);
+  const sunLon = (L0 + C) * RAD;
+  const eps    = (23.439 - 0.00000036 * T * 36525) * RAD;
+
+  const sinDec = Math.sin(eps) * Math.sin(sunLon);
+  const dec    = Math.asin(sinDec);
+
+  // Zaman denklemi (USNO yöntemi, dakika)
+  const e  = 0.016708634 - 0.000042037 * T;
+  const y  = Math.tan(eps / 2) ** 2;
+  const L0r = L0 * RAD;
+  const EqT = (y * Math.sin(2*L0r) - 2*e * Math.sin(M) + 4*e*y * Math.sin(M)*Math.cos(2*L0r)
+             - 0.5*y*y * Math.sin(4*L0r) - 1.25*e*e * Math.sin(2*M)) * DEG * 4;
+
+  const noonUTC = 12 - lon / 15 - EqT / 60;
+
+  function hourAngle(alt) {
+    const cosH = (Math.sin(alt * RAD) - Math.sin(lat * RAD) * sinDec)
+               / (Math.cos(lat * RAD) * Math.cos(dec));
+    if (Math.abs(cosH) > 1) return null;
+    return Math.acos(cosH) * DEG / 15;
+  }
+
+  const H_fajr  = hourAngle(-19.0);
+  const H_magrib = hourAngle(-0.8333);
+  if (H_fajr === null || H_magrib === null) return null;
+
+  const tamkinH = TAMKIN_MIN / 60;
+  const imsakUTC  = noonUTC - H_fajr  + tamkinH;
+  const magribUTC = noonUTC + H_magrib + tamkinH;
+
+  return {
+    imsak:  fmt(imsakUTC  + TZ),
+    magrib: fmt(magribUTC + TZ),
+    imsakUTC,
+    magribUTC,
+  };
+}
+
+function fmt(h) {
+  h = ((h % 24) + 24) % 24;
+  const hh = Math.floor(h);
+  let   mm = Math.round((h - hh) * 60);
+  if (mm === 60) return String((hh + 1) % 24).padStart(2,'0') + ':00';
+  return String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+}
+
+function msToHMS(ms) {
+  if (ms <= 0) return '';
+  const s = Math.floor(ms / 1000);
+  return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')} kaldı`;
+}
+
+// ══════════════════════════════════════════
+// UI
+// ══════════════════════════════════════════
+const SEL = document.getElementById('citySelect');
+CITIES.forEach((c, i) => {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = c.n;
+  SEL.appendChild(o);
+});
+
+let savedIdx = parseInt(localStorage.getItem('rv_city') || '-1');
+if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= CITIES.length)
+  savedIdx = CITIES.findIndex(c => c.n === 'İstanbul');
+SEL.value = savedIdx;
+
+function onCityChange() {
+  localStorage.setItem('rv_city', SEL.value);
+  tick();
+}
+
+const DAYS   = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+
+function tick() {
+  const now = new Date();
+
+  document.getElementById('clock').textContent =
+    `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  document.getElementById('dateInfo').textContent =
+    `${DAYS[now.getDay()]}  •  ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+
+  const city = CITIES[parseInt(SEL.value)];
+  if (!city) return;
+  const T = calcTimes(now, city.lat, city.lon);
+  if (!T) return;
+
+  document.getElementById('sahurSaat').textContent = T.imsak;
+  document.getElementById('iftarSaat').textContent = T.magrib;
+
+  const nowUTC   = now.getUTCHours() + now.getUTCMinutes()/60 + now.getUTCSeconds()/3600;
+  const imsakMs  = (T.imsakUTC  - nowUTC) * 3600000;
+  const magribMs = (T.magribUTC - nowUTC) * 3600000;
+
+  const sahurEl = document.getElementById('sahurCard');
+  const iftarEl = document.getElementById('iftarCard');
+  sahurEl.classList.remove('active-now');
+  iftarEl.classList.remove('active-now');
+
+  let status = '';
+
+  if (nowUTC < T.imsakUTC) {
+    document.getElementById('sahurKalan').textContent = msToHMS(imsakMs);
+    document.getElementById('iftarKalan').textContent = '';
+    sahurEl.classList.add('active-now');
+    status = '🤲 Hayırlı sahurlar — sahur vakti devam ediyor';
+  } else if (nowUTC < T.magribUTC) {
+    document.getElementById('sahurKalan').textContent = 'imsak geçti';
+    document.getElementById('iftarKalan').textContent = msToHMS(magribMs);
+    iftarEl.classList.add('active-now');
+    status = '✨ Oruç devam ediyor — hayırlı Ramazanlar';
+  } else {
+    document.getElementById('sahurKalan').textContent = '';
+    document.getElementById('iftarKalan').textContent = 'iftar oldu';
+    status = '🌙 İftar vakti geçti — hayırlı akşamlar';
+  }
+
+  document.getElementById('statusMsg').textContent = status;
+
+  const totalMs   = (T.magribUTC - T.imsakUTC) * 3600000;
+  const elapsedMs = (nowUTC - T.imsakUTC) * 3600000;
+  const pct = Math.max(0, Math.min(100, elapsedMs / totalMs * 100));
+  document.getElementById('progressFill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('progressPct').textContent = pct.toFixed(0) + '%';
+}
+
+// Yıldızlar
+(function() {
+  const c = document.getElementById('stars');
+  for (let i = 0; i < 150; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.2 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--op:${(Math.random()*.65+.15).toFixed(2)};--dur:${(Math.random()*3+2).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s`;
+    c.appendChild(s);
+  }
+})();
+
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
